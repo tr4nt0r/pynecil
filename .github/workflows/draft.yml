@@ -4,6 +4,11 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
+
+concurrency:
+  group: release-drafter
+  cancel-in-progress: false
 
 jobs:
   update-draft:
@@ -12,7 +17,7 @@ jobs:
       contents: write
       pull-requests: read
     steps:
-      # Drafts your next Release notes as Pull Requests are merged into "main"
-      - uses: release-drafter/release-drafter@v8
+      - name: Update release draft
+        uses: release-drafter/release-drafter@a8c0645c9a394340fc4c35b945a4c5d227fd82da # v8
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
