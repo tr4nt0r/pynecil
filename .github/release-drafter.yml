@@ -4,40 +4,55 @@ tag-template: 'v$RESOLVED_VERSION'
 
 categories:
   - title: '💥 Breaking changes'
-    labels:
-      - ':boom: breaking change'
+    exclusive: true
+    semver-increment: major
+    when:
+      label: ':boom: breaking change'
   - title: '🚀 New Features'
-    labels:
-      - ':rocket: feature'
+    exclusive: true
+    semver-increment: minor
+    when:
+      label: ':rocket: feature'
   - title: '👻 Bug Fixes'
-    labels:
-      - ':ghost: bug'
-  - title: '🗄️ Deprecations'
-    labels:
-      - ':file_cabinet: deprecation'
+    exclusive: true
+    when:
+      label: ':ghost: bug'
+  - title: '⏳ Deprecations'
+    exclusive: true
+    when:
+      label: ':file_cabinet: deprecation'
   - title: '📃 Documentation'
-    labels:
-      - ':book: documentation'
+    exclusive: true
+    when:
+      label: ':book: documentation'
   - title: '🧰 Maintenance'
-    labels:
-      - ':building_construction: build'
-      - ':construction_worker_woman: ci'
-      - ':clapper: github_actions'
+    exclusive: true
+    when:
+      labels:
+        - ':building_construction: build'
+        - ':construction_worker_woman: ci'
     collapse-after: 5
   - title: '🔬 Other updates'
-    labels:
-      - ':nail_care: style'
-      - ':test_tube: testing'
-      - ':racing_car: performance'
-      - ':sparkles: code quality'
-      - ':sparkles: enhancement'
+    exclusive: true
+    when:
+      labels:
+        - ':nail_care: style'
+        - ':test_tube: testing'
+        - ':racing_car: performance'
+        - ':sparkles: code quality'
+        - ':sparkles: enhancement'
   - title: '🧩 Dependency Updates'
-    labels:
-      - ':recycle: dependencies'
+    exclusive: true
+    when:
+      label: ':recycle: dependencies'
     collapse-after: 5
-exclude-labels:
-  - ':arrow_up: bump'
-  - 'skip-changelog'
+  - type: pre-exclude
+    when:
+      labels:
+        - ':arrow_up: bump'
+        - 'skip-changelog'
+  - type: version-resolver
+    semver-increment: patch
 
 autolabeler:
   - label: ':rocket: feature'
@@ -70,20 +85,11 @@ autolabeler:
     title:
       - '/Deprecate/i'
 
-change-template: '- $TITLE @$AUTHOR (#$NUMBER)'
+change-template: '- $CHANGE_TITLE $CHANGE_AUTHORS ($CHANGE_REFERENCE)'
 change-title-escapes: '\<*_&' # You can add # and @ to disable mentions, and add ` to disable code blocks.
 exclude-contributors:
   - 'dependabot'
-
-
-version-resolver:
-  major:
-    labels:
-      - ':boom: breaking change'
-  minor:
-    labels:
-      - ':rocket: feature'
-  default: patch
+  - 'renovate'
 
 template: |
   ## What's Changed
